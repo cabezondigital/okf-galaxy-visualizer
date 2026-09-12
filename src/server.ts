@@ -18,6 +18,9 @@ for (const arg of process.argv) {
 if (!vaultPath) {
   vaultPath = path.resolve(process.cwd(), 'sample_vault');
 } else {
+    vaultPath = path.resolve(process.cwd(), 'sample_vault');
+  }
+} else {
   vaultPath = path.resolve(vaultPath);
 }
 
