@@ -85,6 +85,102 @@
       filter: drop-shadow(0 0 6px var(--accent-cyan));
     }
 
+    /* Mode Selector: Low (Default Cloud Mode) vs Full */
+    .data-mode-capsule {
+      display: flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px;
+      padding: 2px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+    .data-mode-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #94a3b8;
+      padding: 4px 11px;
+      border-radius: 16px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .data-mode-btn:hover {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .data-mode-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(16, 185, 129, 0.24));
+      color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .data-mode-btn#btn-mode-full.active {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(59, 130, 246, 0.24));
+      color: #c084fc;
+      border-color: rgba(192, 132, 252, 0.45);
+      box-shadow: 0 0 12px rgba(192, 132, 252, 0.35);
+    }
+
+    /* Cloud Density Slider Capsule */
+    .cloud-density-capsule {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px;
+      padding: 3px 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      transition: all 0.3s ease;
+    }
+    .cloud-density-capsule.hidden {
+      display: none !important;
+    }
+    .cloud-icon { font-size: 0.82rem; }
+    .cloud-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #94a3b8;
+      user-select: none;
+    }
+    .cloud-slider {
+      width: 80px;
+      height: 4px;
+      -webkit-appearance: none;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+    .cloud-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 8px var(--accent-cyan);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .cloud-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+    .cloud-val {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      min-width: 24px;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+
     .stats-bar { display: flex; gap: 14px; align-items: center; }
     .stat-pill { font-size: 0.76rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 4px 8px; border-radius: 6px; transition: background 0.2s; }
     .stat-pill:hover { background: rgba(255,255,255,0.06); color: #fff; }
@@ -136,103 +232,6 @@
     .learn-btn:disabled {
       opacity: 0.5;
       cursor: not-allowed;
-    }
-
-    /* Local Vault Button (100% Local & Private) */
-    .vault-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #7dd3fc;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      backdrop-filter: blur(10px);
-    }
-    .vault-btn:hover {
-      background: rgba(56, 189, 248, 0.28);
-      border-color: #38bdf8;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    /* Drag & Drop Local Vault Overlay */
-    .drop-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(4, 8, 16, 0.85);
-      backdrop-filter: blur(16px);
-      z-index: 100;
-      pointer-events: auto;
-      transition: opacity 0.3s ease;
-    }
-    .drop-overlay.hidden {
-      display: none !important;
-    }
-    .drop-card {
-      background: rgba(13, 21, 38, 0.94);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 50px rgba(56, 189, 248, 0.18);
-      border-radius: 22px;
-      padding: 42px 48px;
-      text-align: center;
-      max-width: 520px;
-      animation: dropFloat 4s ease-in-out infinite alternate;
-    }
-    @keyframes dropFloat {
-      0% { transform: translateY(0px); }
-      100% { transform: translateY(-7px); }
-    }
-    .drop-icon {
-      font-size: 3.4rem;
-      margin-bottom: 12px;
-      filter: drop-shadow(0 0 22px #38bdf8);
-    }
-    .drop-card h2 {
-      color: #f8fafc;
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      letter-spacing: -0.02em;
-    }
-    .drop-desc {
-      color: #94a3b8;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      margin-bottom: 26px;
-    }
-    .primary-drop-btn {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #fff;
-      border: none;
-      padding: 12px 28px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 4px 20px rgba(2, 132, 199, 0.45);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .primary-drop-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 6px 30px rgba(2, 132, 199, 0.65);
-    }
-    .drop-subtext {
-      color: #64748b;
-      font-size: 0.8rem;
-      margin-top: 14px;
     }
 
     /* Notification Toast */
@@ -763,7 +762,33 @@
             <div class="stats-bar">
       <div class="master-pill">
         <span class="dot-pulse"></span>
-        <span>Vault: <strong id="stat-total-nodes" style="color: #fff">0</strong> Nodes • <strong id="stat-total-edges" style="color: var(--accent-cyan)">0</strong> Synapses</span>
+        <span id="vault-pill-text">Vault: <strong id="stat-total-nodes" style="color: #fff">0</strong> Nodes • <strong id="stat-total-edges" style="color: var(--accent-cyan)">0</strong> Synapses</span>
+      </div>
+
+      <!-- Data Mode: Low vs Full + Cloud Density Slider -->
+      <div class="data-mode-capsule" id="data-mode-capsule" title="Selector de densidad de datos del OKF">
+        <button id="btn-mode-low" class="data-mode-btn active" onclick="switchDataMode('low')" title="Modo Low: Nube estelar representativa de máxima velocidad (por defecto)">
+          <span class="mode-icon">⚡</span> Low
+        </button>
+        <button id="btn-mode-full" class="data-mode-btn" onclick="switchDataMode('full')" title="Modo Full: Cargar todos los nodos del vault completo">
+          <span class="mode-icon">🚀</span> Full
+        </button>
+      </div>
+
+      <div class="cloud-density-capsule" id="cloud-density-capsule" title="Densidad de la Nube (1 a 100 nodos)">
+        <span class="cloud-icon">☁️</span>
+        <span class="cloud-label">Nube:</span>
+        <input 
+          type="range" 
+          id="cloud-density-slider" 
+          class="cloud-slider" 
+          min="1" 
+          max="100" 
+          step="1" 
+          value="100" 
+          oninput="onCloudDensityChange(this.value)"
+        />
+        <span id="cloud-density-text" class="cloud-val">100</span>
       </div>
 
       <!-- Scalable Dynamic Taxonomy Dropdown with Checkbox Layers -->
@@ -779,13 +804,6 @@
         </div>
       </div>
 
-      <!-- Local Vault Folder Selector (100% Offline & Private) -->
-      <button class="vault-btn" id="vault-picker-btn" onclick="openVaultPicker()" title="Seleccionar Carpeta Local de Notas / OKF (100% Privado y Seguro)">
-        <span>📂</span>
-        <span id="vault-btn-label">Abrir Vault Local</span>
-      </button>
-      <input type="file" id="vault-folder-input" webkitdirectory directory multiple style="display: none" onchange="handleFolderSelect(event)">
-
       <!-- Executive Action: Refresh Graph -->
       <button class="learn-btn" id="learn-btn" onclick="triggerForcedLearning()" title="Refresh Graph & Re-index Vault">
         <span>⚡</span>
@@ -799,21 +817,6 @@
 
   <div id="main-container">
     <div id="3d-graph"></div>
-
-    <!-- Local Vault Empty / Drag & Drop Overlay -->
-    <div id="drop-overlay" class="drop-overlay hidden">
-      <div class="drop-card">
-        <div class="drop-icon">🌌</div>
-        <h2>OKF Galaxy 3D — Bóveda Local</h2>
-        <p class="drop-desc">Visualizador de conocimiento 100% privado, local y seguro.<br>Tus datos nunca salen de tu ordenador ni se abren puertos al exterior.</p>
-        <div class="drop-actions">
-          <button class="primary-drop-btn" onclick="openVaultPicker()">
-            <span>📂</span> Seleccionar Carpeta Vault / OKF
-          </button>
-          <div class="drop-subtext">o arrastra y suelta tu carpeta de notas directamente aquí</div>
-        </div>
-      </div>
-    </div>
 
     <!-- SEMITRANSPARENT MINI-SPHERE ROTATION & SUBTLE ZOOM HUD -->
     <div class="mini-sphere-hud" id="mini-sphere-hud">
@@ -1069,56 +1072,6 @@
 
         const SOLAR_ORBIT_RADII = [26, 38, 50, 62, 74, 86];
 
-    // Helper: Cálculo volumétrico 3D de coordenadas orbitales alrededor de una estrella
-    function calculateOrbitLocalPosition(orbit, star) {
-      if (!orbit) return { x: star ? (star.x || star.starTargetX || 0) : 0, y: star ? (star.y || star.starTargetY || 0) : 0, z: star ? (star.z || star.starTargetZ || 0) : 0 };
-      const ang = orbit.currentAngle || 0;
-      const r = orbit.radius || 40;
-      const tilt = orbit.tilt || 0;
-      const node = orbit.nodeAngle || 0;
-      
-      const ox = Math.cos(ang) * r;
-      const oz = Math.sin(ang) * r;
-      const oy = Math.sin(ang * 2) * (r * 0.12 * Math.sin(tilt));
-      
-      const cosT = Math.cos(tilt);
-      const sinT = Math.sin(tilt);
-      const cosN = Math.cos(node);
-      const sinN = Math.sin(node);
-      
-      const y1 = -oz * sinT + oy * cosT;
-      const z1 = oz * cosT + oy * sinT;
-      
-      const lx = ox * cosN - z1 * sinN;
-      const ly = y1;
-      const lz = ox * sinN + z1 * cosN;
-
-      const sx = star ? (star.x !== undefined ? star.x : (star.starTargetX || 0)) : 0;
-      const sy = star ? (star.y !== undefined ? star.y : (star.starTargetY || 0)) : 0;
-      const sz = star ? (star.z !== undefined ? star.z : (star.starTargetZ || 0)) : 0;
-
-      return {
-        x: sx + lx,
-        y: sy + ly,
-        z: sz + lz
-      };
-    }
-
-    // Helper global unificado: ráfagas fotónicas únicamente desde el nodo activo (hover o focus)
-    function computeLinkParticles(link) {
-      if (orbitalSpeedMultiplier === 0) return 0;
-      const activeId = hoveredNodeId || focusedNodeId;
-      if (!activeId) return 0; // CERO chispas por defecto en el fondo
-
-      const sId = (link.source && (link.source.id || link.source)) || '';
-      const tId = (link.target && (link.target.id || link.target)) || '';
-
-      if (sId === activeId || tId === activeId) {
-        return 4; // Ráfaga intensa y fluida de 4 pulsos fotónicos
-      }
-      return 0;
-    }
-
     function setupGalaxyParameters(nodes) {
       if (!nodes || !nodes.length) return;
       // Separar: roots principales (no sub-planetas), sub-planetas, y hojas
@@ -1200,29 +1153,35 @@
 
       window.__systemRingRadii = {};
 
-      // 🌌 Distribuir hojas en cúmulos planetarios volumétricos 3D (Cúmulos globulares celestes con volumen real)
+      // Distribuir hojas sobre anillos orbitales Keplerianos alrededor de su centro (root o sub-planeta)
       Object.entries(groupChildren).forEach(([centerId, children]) => {
         const total = children.length;
+        const numRings = Math.min(16, Math.max(5, Math.ceil(Math.sqrt(total) * 1.5)));
+        // Sub-planetas tienen órbitas más compactas (max 85) que los roots directos (max 125)
         const isSubPlanetOrbit = centerId.startsWith('subplanet_');
-        const minR = isSubPlanetOrbit ? 18 : 26;
-        const maxR = isSubPlanetOrbit ? Math.min(85, 38 + Math.sqrt(total) * 4.5) : Math.min(135, 65 + Math.sqrt(total) * 4.8);
+        const maxR = isSubPlanetOrbit ? Math.min(85, 40 + Math.sqrt(total) * 5) : Math.min(125, 68 + Math.sqrt(total) * 4.5);
+        const minR = isSubPlanetOrbit ? 16 : 24;
+        const ringRadii = [];
+        for (let rIdx = 0; rIdx < numRings; rIdx++) {
+          ringRadii.push(minR + (rIdx / Math.max(numRings - 1, 1)) * (maxR - minR));
+        }
+        window.__systemRingRadii[centerId] = ringRadii;
 
         children.forEach((child, i) => {
-          const u = (i + 0.5) / total;
-          const r = minR + Math.pow(u, 0.72) * (maxR - minR);
-
-          // Inclinación orbital tridimensional áurea suave (-35° a +35°)
-          const tilt = Math.sin(i * 1.618) * 0.52; 
-          const nodeAngle = (i * 2.39996) % (Math.PI * 2); 
-          const baseAngle = (i / Math.max(total, 1)) * Math.PI * 2 + (i * 0.45);
+          const ringIdx = i % ringRadii.length;
+          const r = ringRadii[ringIdx];
+          const rx = Math.sin(ringIdx * 1.15) * 0.72;
+          const rz = Math.cos(ringIdx * 1.35) * 0.65;
+          const baseAngle = (i / Math.max(total, 1)) * Math.PI * 2 + (ringIdx * 1.35) + (i * 0.35);
 
           child.solarOrbit = {
             radius: r,
-            tilt: tilt,
-            nodeAngle: nodeAngle,
+            rx: rx,
+            rz: rz,
             currentAngle: baseAngle,
-            orbitSpeed: (0.009 / Math.sqrt(r / (isSubPlanetOrbit ? 18 : 26))) * (1 + (i % 5) * 0.08)
+            orbitSpeed: 0.012 / Math.sqrt(r / (isSubPlanetOrbit ? 16 : 24))
           };
+          // Guardar referencia al centro orbital del nodo hoja
           child.__orbitCenterId = centerId;
         });
       });
@@ -1280,10 +1239,20 @@
           }
           if (!star) star = rootsMap.get(child.group) || rootsMap.get(child.group + 's') || (child.group && child.group.endsWith('s') && rootsMap.get(child.group.slice(0, -1)));
           if (star && child.solarOrbit) {
-            const pos = calculateOrbitLocalPosition(child.solarOrbit, star);
-            child.x = pos.x;
-            child.y = pos.y;
-            child.z = pos.z;
+            const ang = child.solarOrbit.currentAngle;
+            const r = child.solarOrbit.radius;
+            const lx0 = Math.cos(ang) * r;
+            const lz0 = Math.sin(ang) * r;
+            const rx = child.solarOrbit.rx || 0;
+            const rz = child.solarOrbit.rz || 0;
+            const y1 = -lz0 * Math.sin(rx);
+            const z1 = lz0 * Math.cos(rx);
+            const lx = lx0 * Math.cos(rz) - y1 * Math.sin(rz);
+            const ly = lx0 * Math.sin(rz) + y1 * Math.cos(rz);
+            const lz = z1;
+            child.x = star.x + lx;
+            child.y = star.y + ly;
+            child.z = star.z + lz;
             child.vx = 0; child.vy = 0; child.vz = 0;
           }
         });
@@ -1298,14 +1267,6 @@
         if (graphInstance && graphInstance.d3Force('link')) {
           graphInstance.d3Force('link').strength(0);
         }
-
-        // Proporción orbital (Modo Galaxia): Delicada y armónica respecto al Sol central
-        nodes.forEach(n => {
-          if (n.__planetSprite && n.__orbitalScale) {
-            n.__planetSprite.scale.set(n.__orbitalScale, n.__orbitalScale, 1);
-            n.__basePlanetScale = n.__orbitalScale;
-          }
-        });
       } else {
         showToast('🌐 3D Spherical Cortex Mode: Neural cortical surface dynamics');
 
@@ -1342,14 +1303,6 @@
             .distance(l => l.isStructural ? 70 : 120)
             .strength(0.04);
         }
-
-        // Proporción cortical (Modo Cortex): Mantener los tamaños de antes sobre la corteza esférica
-        nodes.forEach(n => {
-          if (n.__planetSprite && n.__cortexScale) {
-            n.__planetSprite.scale.set(n.__cortexScale, n.__cortexScale, 1);
-            n.__basePlanetScale = n.__cortexScale;
-          }
-        });
       }
 
       if (graphInstance) {
@@ -1404,73 +1357,6 @@
       ctx.fill();
 
       const texture = new THREE.CanvasTexture(canvas);
-      texture.needsUpdate = true;
-      return texture;
-    }
-
-    const PLANET_TEXTURES = {};
-
-    function getPlanetTexture(colorHex) {
-      if (!PLANET_TEXTURES[colorHex]) {
-        PLANET_TEXTURES[colorHex] = buildPlanetTexture(colorHex);
-      }
-      return PLANET_TEXTURES[colorHex];
-    }
-
-    // 🪐 Textura fotorrealista de esfera planetaria con sombra sutil y brillo satinado
-    function buildPlanetTexture(colorHex) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 128;
-      canvas.height = 128;
-      const ctx = canvas.getContext('2d');
-
-      let cr = 56, cg = 189, cb = 248;
-      if (colorHex && colorHex.startsWith('#')) {
-        const hex = colorHex.replace('#', '');
-        if (hex.length === 6) {
-          cr = parseInt(hex.substring(0, 2), 16);
-          cg = parseInt(hex.substring(2, 4), 16);
-          cb = parseInt(hex.substring(4, 6), 16);
-        }
-      }
-
-      // Suavizar la saturación: mezcla perlada astronómica (elimina colores chillones de caramelo)
-      const pr = Math.round(cr * 0.62 + 225 * 0.38);
-      const pg = Math.round(cg * 0.62 + 228 * 0.38);
-      const pb = Math.round(cb * 0.62 + 235 * 0.38);
-
-      // Sombra esférica suave cósmica (tonalidad profunda de cielo nocturno, elegante y sutil)
-      const sr = Math.round(cr * 0.30 + 12 * 0.70);
-      const sg = Math.round(cg * 0.30 + 18 * 0.70);
-      const sb = Math.round(cb * 0.30 + 32 * 0.70);
-
-      // Cuerpo esférico con gradiente radial descentrado (luz superior izquierda -> sombra suave inferior derecha)
-      const grad = ctx.createRadialGradient(46, 42, 2, 60, 60, 56);
-      grad.addColorStop(0, '#ffffff'); // Brillo especular
-      grad.addColorStop(0.20, 'rgba(' + Math.min(255, pr + 30) + ',' + Math.min(255, pg + 30) + ',' + Math.min(255, pb + 30) + ',0.98)');
-      grad.addColorStop(0.55, 'rgba(' + pr + ',' + pg + ',' + pb + ',0.92)'); // Tono perla suave y refinado
-      grad.addColorStop(0.88, 'rgba(' + sr + ',' + sg + ',' + sb + ',0.90)'); // Sombra sutil y elegante
-      grad.addColorStop(0.98, 'rgba(' + pr + ',' + pg + ',' + pb + ',0.40)'); // Borde atmosférico translúcido
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-      ctx.beginPath();
-      ctx.arc(64, 64, 56, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      // Reflejo satinado en el cuadrante superior izquierdo
-      const sheen = ctx.createRadialGradient(45, 40, 0, 45, 40, 16);
-      sheen.addColorStop(0, 'rgba(255, 255, 255, 0.75)');
-      sheen.addColorStop(0.45, 'rgba(255, 255, 255, 0.25)');
-      sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-      ctx.beginPath();
-      ctx.arc(45, 40, 16, 0, Math.PI * 2);
-      ctx.fillStyle = sheen;
-      ctx.fill();
-
-      const texture = new THREE.CanvasTexture(canvas);
-      texture.premultiplyAlpha = false;
       texture.needsUpdate = true;
       return texture;
     }
@@ -1612,7 +1498,7 @@
         const json = await res.json();
         if (json.success) {
           showToast("✅ Aprendizaje consolidado: +" + (json.result.eventsSettled || 0) + " eventos, +" + (json.result.contactsUpdated || 0) + " contactos");
-          await initGraph();
+          await initGraph(true);
         } else {
           showToast("⚠️ Fallo en consolidación: " + (json.error || "Error desconocido"));
         }
@@ -1810,348 +1696,153 @@
       if (menu) menu.innerHTML = menuHtml;
     }
 
-    // =========================================================================
-    // 📂 LOCAL-FIRST VAULT ENGINE (100% OFFLINE, PRIVATE & SECURE)
-    // =========================================================================
+    let currentDataMode = 'low'; // DEFAULT: LOW MODE (Carga por defecto optimizada)
+    let currentCloudDensity = 100; // DEFAULT: 100 (1 a 100 nodos de nube estelar)
+    let cloudDensityDebounce = null;
 
-    function slugify(text) {
-      if (!text) return '';
-      return text
-        .toString()
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
-        .replace(/[^a-z0-9]+/g, '_')
-        .replace(/^_+|_+$/g, '');
-    }
-
-    const CANONICAL_CLUSTER_COLORS = {
-      contacts: '#fbbf24',
-      contact: '#fbbf24',
-      events: '#38bdf8',
-      event: '#38bdf8',
-      emails: '#c084fc',
-      email: '#c084fc',
-      photos: '#f43f5e',
-      photo: '#f43f5e',
-      learnings: '#10b981',
-      learning: '#10b981',
-      projects: '#6366f1',
-      project: '#6366f1',
-      tools: '#06b6d4',
-      tool: '#06b6d4',
-      expenses: '#eab308',
-      expense: '#eab308',
-      invoices: '#f59e0b',
-      concepts: '#38bdf8',
-      concept: '#38bdf8',
-      architecture: '#c084fc',
-      research: '#f43f5e'
-    };
-
-    const CLUSTER_DISPLAY_LABELS = {
-      contacts: 'CONTACTOS VIP',
-      events: 'EVENTOS Y AGENDA',
-      emails: 'CORREOS INDEXADOS',
-      photos: 'LOOKS Y ESTILISMO',
-      learnings: 'OKF APRENDIZAJES',
-      projects: 'PROYECTOS ESTRATÉGICOS',
-      tools: 'HERRAMIENTAS (TOOLS)',
-      expenses: 'GASTOS Y FACTURAS',
-      invoices: 'FACTURAS'
-    };
-
-    const CLUSTER_PALETTE = [
-      '#38bdf8', '#fbbf24', '#f43f5e', '#10b981', '#a855f7',
-      '#f97316', '#06b6d4', '#ec4899', '#8b5cf6', '#14b8a6'
-    ];
-
-    function openVaultPicker() {
-      const input = document.getElementById('vault-folder-input');
-      if (input) input.click();
-    }
-
-    async function handleFolderSelect(event) {
-      const files = event.target.files;
-      if (!files || files.length === 0) return;
-      const fileEntries = [];
-      let vaultName = 'Vault Local';
-      for (let i = 0; i < files.length; i++) {
-        const f = files[i];
-        if (f.name.toLowerCase().endsWith('.md')) {
-          const relPath = f.webkitRelativePath || f.name;
-          if (relPath.includes('/')) {
-            vaultName = relPath.split('/')[0];
-          }
-          fileEntries.push({
-            name: f.name,
-            path: relPath,
-            getContent: () => f.text()
-          });
-        }
+    function updateCentralNebulaCloud(scene, density = 100, isLowMode = true) {
+      if (!scene) return;
+      if (window.__centralNebulaCloud) {
+        scene.remove(window.__centralNebulaCloud);
+        if (window.__centralNebulaCloud.geometry) window.__centralNebulaCloud.geometry.dispose();
+        if (window.__centralNebulaCloud.material) window.__centralNebulaCloud.material.dispose();
+        window.__centralNebulaCloud = null;
       }
-      if (fileEntries.length > 0) {
-        await parseLocalMarkdownVault(fileEntries, vaultName);
-      } else {
-        showToast('⚠️ No se encontraron archivos .md en la carpeta seleccionada');
-      }
-    }
+      if (!isLowMode) return;
 
-    // Drag and Drop of Local Folders directly onto the window
-    window.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      e.dataTransfer.dropEffect = 'copy';
-      const dropOverlay = document.getElementById('drop-overlay');
-      if (dropOverlay) dropOverlay.classList.remove('hidden');
-    });
+      const particleCount = Math.min(1500, Math.max(100, density * 15));
+      const positions = new Float32Array(particleCount * 3);
+      const colors = new Float32Array(particleCount * 3);
 
-    window.addEventListener('dragleave', (e) => {
-      if (e.relatedTarget === null) {
-        const dropOverlay = document.getElementById('drop-overlay');
-        if (dropOverlay && graphData && graphData.nodes && graphData.nodes.length > 0) {
-          dropOverlay.classList.add('hidden');
-        }
-      }
-    });
-
-    window.addEventListener('drop', async (e) => {
-      e.preventDefault();
-      const items = e.dataTransfer.items;
-      if (!items || items.length === 0) return;
-      showToast('📂 Analizando carpeta arrastrada...');
-      const fileEntries = [];
-      const queue = [];
-      for (let i = 0; i < items.length; i++) {
-        const entry = items[i].webkitGetAsEntry ? items[i].webkitGetAsEntry() : null;
-        if (entry) queue.push(entry);
-      }
-      while (queue.length > 0) {
-        const entry = queue.shift();
-        if (entry.isFile && entry.name.toLowerCase().endsWith('.md')) {
-          fileEntries.push({
-            name: entry.name,
-            path: entry.fullPath,
-            getContent: () => new Promise(res => {
-              entry.file(f => {
-                const reader = new FileReader();
-                reader.onload = () => res(reader.result);
-                reader.readAsText(f);
-              });
-            })
-          });
-        } else if (entry.isDirectory) {
-          const reader = entry.createReader();
-          const readEntries = () => new Promise(res => reader.readEntries(res));
-          let subEntries;
-          do {
-            subEntries = await readEntries();
-            for (const sub of subEntries) queue.push(sub);
-          } while (subEntries && subEntries.length > 0);
-        }
-      }
-      if (fileEntries.length > 0) {
-        await parseLocalMarkdownVault(fileEntries, 'Bóveda Arrastrada');
-      } else {
-        showToast('⚠️ No se encontraron archivos .md en la carpeta soltada');
-        const dropOverlay = document.getElementById('drop-overlay');
-        if (dropOverlay && graphData && graphData.nodes && graphData.nodes.length > 0) {
-          dropOverlay.classList.add('hidden');
-        }
-      }
-    });
-
-    async function parseLocalMarkdownVault(fileEntries, vaultName = 'Vault Local') {
-      showToast('⚡ Indexando bóveda local en memoria...');
-      const nodes = [];
-      const edges = [];
-      const nodeMap = new Map();
-      const clusters = {};
-      const fileContents = new Map();
-
-      const clusterFiles = {};
-      let palIdx = 0;
-
-      for (const item of fileEntries) {
-        if (!item.name.toLowerCase().endsWith('.md')) continue;
-        const relPath = (item.path || item.name).replace(/^[\/]+/, '');
-        const parts = relPath.split('/');
-        let group = 'general';
-        if (parts.length > 1) {
-          group = parts[0].toLowerCase();
-        }
-        if (!clusterFiles[group]) clusterFiles[group] = [];
-        clusterFiles[group].push(item);
-      }
-
-      for (const [group, items] of Object.entries(clusterFiles)) {
-        const clusterColor = CANONICAL_CLUSTER_COLORS[group] || CLUSTER_PALETTE[palIdx % CLUSTER_PALETTE.length];
-        palIdx++;
-
-        const rootId = 'root_' + slugify(group);
-        const displayTitle = CLUSTER_DISPLAY_LABELS[group] || group.toUpperCase();
-        const rootNode = {
-          id: rootId,
-          label: '🌟 ' + displayTitle,
-          group: group,
-          filePath: '',
-          summary: 'Centro de gravedad para el clúster: ' + group,
-          tags: ['cluster_root', group],
-          color: clusterColor,
-          size: 42,
-          isRoot: true
-        };
-        nodes.push(rootNode);
-        nodeMap.set(rootId, rootNode);
-        clusters[group] = 0;
-
-        for (const it of items) {
-          try {
-            const content = await it.getContent();
-            const slug = it.name.replace(/\.md$/i, '');
-            fileContents.set(slug, content);
-
-            const titleMatch = content.match(/^#+\s*(.+)$/m);
-            const fmTitleMatch = content.match(/title:\s*["']?([^\r\n"']+)["']?/i);
-            let label = fmTitleMatch
-              ? fmTitleMatch[1].trim()
-              : (titleMatch ? titleMatch[1].replace(/\[\[|\]\]/g, '').trim() : slug.replace(/_/g, ' '));
-
-            const tags = Array.from(content.matchAll(/#([a-zA-Z0-9_\-]+)/g)).map(m => m[1]);
-            const fmTagsMatch = content.match(/tags:\s*\[([^\]]+)\]/i);
-            if (fmTagsMatch) {
-              const parsedFm = fmTagsMatch[1].split(',').map(t => t.replace(/["'\s]/g, '')).filter(Boolean);
-              tags.push(...parsedFm);
-            }
-
-            let imageUrl;
-            const imgMatch = content.match(/imageFile:\s*["']?([^\r\n"']+)["']?/i) || content.match(/imageUrl:\s*["']?([^\r\n"']+)["']?/i);
-            if (imgMatch) imageUrl = imgMatch[1];
-
-            const summaryClean = content.replace(/^---[\s\S]*?---\s*/, '').trim();
-
-            const node = {
-              id: slug,
-              label: label,
-              group: group,
-              filePath: it.path || it.name,
-              summary: summaryClean || 'Sin descripción.',
-              tags: Array.from(new Set(tags)),
-              imageUrl: imageUrl,
-              color: clusterColor,
-              size: 18
-            };
-
-            nodes.push(node);
-            nodeMap.set(slug, node);
-            nodeMap.set(slugify(label), node);
-            clusters[group]++;
-
-            edges.push({
-              id: `${rootId}==>${slug}`,
-              source: rootId,
-              target: slug,
-              label: 'belongs_to',
-              isStructural: true
-            });
-          } catch (e) {
-            console.warn('Error parseando archivo:', it.name, e);
-          }
-        }
-      }
-
-      // Conexiones de wikilinks [[...]]
-      for (const [slug, content] of fileContents.entries()) {
-        const wikilinks = Array.from(content.matchAll(/\[\[(.*?)\]\]/g)).map(m => m[1].trim());
-        for (const link of wikilinks) {
-          const targetSlug = slugify(link);
-          if (nodeMap.has(targetSlug)) {
-            const targetNode = nodeMap.get(targetSlug);
-            if (targetNode && targetNode.id !== slug) {
-              const edgeId = `${slug}-->${targetNode.id}`;
-              const reverseEdgeId = `${targetNode.id}-->${slug}`;
-              const exists = edges.some(e => e.id === edgeId || e.id === reverseEdgeId);
-              if (!exists) {
-                edges.push({
-                  id: edgeId,
-                  source: slug,
-                  target: targetNode.id,
-                  label: 'linked_to',
-                  isStructural: false
-                });
-              }
-            }
-          }
-        }
-      }
-
-      const generatedData = {
-        nodes,
-        edges,
-        stats: {
-          totalNodes: nodes.length,
-          totalEdges: edges.length,
-          clusters
-        }
-      };
-
-      try {
-        localStorage.setItem('okf_cached_graph_data', JSON.stringify(generatedData));
-        localStorage.setItem('okf_vault_name', vaultName);
-      } catch (e) {
-        console.warn('Alerta cuota localStorage:', e);
-      }
-
-      applyGraphData(generatedData, vaultName);
-      showToast(`✅ Bóveda "${vaultName}" cargada: ${nodes.length} nodos • ${edges.length} sinapsis`);
-    }
-
-    async function initGraph() {
-      // 1. Prioridad: Cargar desde la memoria local privada de la app (0ms, 100% offline y seguro)
-      const cached = localStorage.getItem('okf_cached_graph_data');
-      const cachedName = localStorage.getItem('okf_vault_name') || 'Vault Local';
-      if (cached) {
-        try {
-          const parsed = JSON.parse(cached);
-          if (parsed && parsed.nodes && parsed.nodes.length > 0) {
-            console.log('⚡ Cargando vault local desde memoria privada:', cachedName);
-            applyGraphData(parsed, cachedName);
-            return;
-          }
-        } catch(e) {}
-      }
-
-      // 2. Si no hay caché, intentar detectar servidor loopback estrictamente local (localhost)
-      const candidateUrls = [
-        'http://localhost:3005/api/okf-graph',
-        'http://localhost:4000/api/graph'
+      const palette = [
+        new THREE.Color(0x38bdf8), // Cyan
+        new THREE.Color(0x818cf8), // Indigo
+        new THREE.Color(0xc084fc), // Purple
+        new THREE.Color(0x34d399), // Emerald
+        new THREE.Color(0xffffff)  // Bright White
       ];
-      for (const url of candidateUrls) {
-        try {
-          const r = await fetch(url);
-          if (r && r.ok) {
-            const data = await r.json();
-            if (data && data.nodes && data.nodes.length > 0) {
-              applyGraphData(data, 'Servidor Local OKF');
-              return;
-            }
-          }
-        } catch(e) {}
+
+      for (let i = 0; i < particleCount; i++) {
+        const radius = 25 + Math.pow(Math.random(), 2.2) * 170;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+
+        positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = (radius * Math.sin(phi) * Math.sin(theta)) * 0.42;
+        positions[i * 3 + 2] = radius * Math.cos(phi);
+
+        const c = palette[Math.floor(Math.random() * palette.length)];
+        colors[i * 3] = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
       }
 
-      // 3. Si no hay nada cargado, mostrar la pantalla de selección/arrastre local
-      const dropOverlay = document.getElementById('drop-overlay');
-      if (dropOverlay) dropOverlay.classList.remove('hidden');
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const material = new THREE.PointsMaterial({
+        size: 2.4,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.8,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      const cloud = new THREE.Points(geometry, material);
+      cloud.name = "centralNebulaCloud";
+      scene.add(cloud);
+      window.__centralNebulaCloud = cloud;
     }
 
-    function applyGraphData(data, sourceName = 'Vault Local') {
+    function applyGraphDataUpdate(data) {
+      graphData = data;
+      const isLow = currentDataMode === 'low';
+      const totalVault = (data.stats && data.stats.totalVaultNodes) || (isLow ? '3,447' : data.nodes.length);
+      const statNodes = document.getElementById('stat-total-nodes');
+      const statEdges = document.getElementById('stat-total-edges');
+      if (statNodes) {
+        statNodes.innerHTML = isLow 
+          ? `${data.nodes.length} <span style="font-size: 0.65rem; color: #38bdf8; font-weight: normal;">/ ${totalVault} (Low ⚡)</span>`
+          : `${data.nodes.length} <span style="font-size: 0.65rem; color: #a78bfa; font-weight: normal;">(Full 🚀)</span>`;
+      }
+      if (statEdges) statEdges.innerText = (data.stats && data.stats.totalEdges) || data.edges.length;
+
+      cachedRootNodes = data.nodes.filter(n => n.isRoot);
+      if (currentMode === 'galaxy') {
+        setupGalaxyParameters(data.nodes);
+      }
+
+      const validNodeIds = new Set((data.nodes || []).map(n => n.id));
+      const formattedLinks = (data.edges || [])
+        .filter(e => {
+          const s = (e.source && e.source.id) || e.source;
+          const t = (e.target && e.target.id) || e.target;
+          return validNodeIds.has(s) && validNodeIds.has(t);
+        })
+        .map(e => ({
+          source: (e.source && e.source.id) || e.source,
+          target: (e.target && e.target.id) || e.target,
+          label: e.label,
+          isStructural: !!e.isStructural
+        }));
+
+      graphInstance.graphData({ nodes: data.nodes, links: formattedLinks });
+      updateCentralNebulaCloud(graphInstance.scene(), currentCloudDensity, currentDataMode === 'low');
+      renderTaxonomyMenu(data);
+    }
+
+    async function switchDataMode(mode) {
+      if (currentDataMode === mode) return;
+      currentDataMode = mode;
+
+      const btnLow = document.getElementById('btn-mode-low');
+      const btnFull = document.getElementById('btn-mode-full');
+      const cloudCapsule = document.getElementById('cloud-density-capsule');
+
+      if (mode === 'low') {
+        if (btnLow) btnLow.classList.add('active');
+        if (btnFull) btnFull.classList.remove('active');
+        if (cloudCapsule) cloudCapsule.classList.remove('hidden');
+        showToast(`⚡ Modo Low (Nube: ${currentCloudDensity} nodos)...`);
+      } else {
+        if (btnLow) btnLow.classList.remove('active');
+        if (btnFull) btnFull.classList.add('active');
+        if (cloudCapsule) cloudCapsule.classList.add('hidden');
+        showToast(`🚀 Modo Full (Cargando todo el vault)...`);
+      }
+
+      await initGraph();
+    }
+
+    function onCloudDensityChange(val) {
+      const num = Math.min(100, Math.max(1, parseInt(val, 10) || 100));
+      currentCloudDensity = num;
+      const label = document.getElementById('cloud-density-text');
+      if (label) label.innerText = num;
+
+      clearTimeout(cloudDensityDebounce);
+      cloudDensityDebounce = setTimeout(async () => {
+        await initGraph();
+      }, 160);
+    }
+
+    async function initGraph(forceRefresh = false) {
       try {
-        const dropOverlay = document.getElementById('drop-overlay');
-        if (dropOverlay) dropOverlay.classList.add('hidden');
+        console.log(`Fetching graph data (mode=${currentDataMode}, density=${currentCloudDensity}, forceRefresh=${forceRefresh})...`);
+        const queryUrl = `/api/okf-graph?mode=${currentDataMode}&density=${currentCloudDensity}${forceRefresh ? '&refresh=true' : ''}`;
+        let res = await fetch(queryUrl).catch(() => null);
+        if (!res || !res.ok) res = await fetch(`/api/graph?mode=${currentDataMode}&density=${currentCloudDensity}${forceRefresh ? '&refresh=true' : ''}`);
+        const data = await res.json();
 
-        const vLabel = document.getElementById('vault-btn-label');
-        if (vLabel) vLabel.innerText = sourceName.length > 18 ? sourceName.slice(0, 15) + '...' : sourceName;
+        // Si ya existe la instancia, aplicar datos y salir
+        if (graphInstance) {
+          applyGraphDataUpdate(data);
+          return;
+        }
 
-        // Distribuir nodos si vienen sin posición 3D
+        // Distribuir los nodos aleatoriamente al inicio para evitar la aglomeración en el centro 0,0,0
         (data.nodes || []).forEach(n => {
           if (!n.x && !n.y && !n.z) {
              const r = 200 + Math.random() * 200;
@@ -2163,34 +1854,20 @@
           }
         });
         graphData = data;
-        window.__cachedAllNodes = data.nodes;
+        console.log('Graph data received:', data.stats);
 
+        // Update stats
+        const isLow = currentDataMode === 'low';
+        const totalVault = (data.stats && data.stats.totalVaultNodes) || (isLow ? '3,447' : data.nodes.length);
         const statNodes = document.getElementById('stat-total-nodes');
         const statEdges = document.getElementById('stat-total-edges');
-        if (statNodes) statNodes.innerText = (data.stats && data.stats.totalNodes) || data.nodes.length;
-        if (statEdges) statEdges.innerText = (data.stats && data.stats.totalEdges) || data.edges.length;
-
-        renderTaxonomyMenu(data);
-
-        // Si ya existe la instancia 3D, actualizar datos de inmediato
-        if (graphInstance) {
-          const validNodeIds = new Set((data.nodes || []).map(n => n.id));
-          const formattedLinks = (data.edges || [])
-            .filter(e => {
-              const s = (e.source && e.source.id) || e.source;
-              const t = (e.target && e.target.id) || e.target;
-              return validNodeIds.has(s) && validNodeIds.has(t);
-            })
-            .map(e => ({
-              source: (e.source && e.source.id) || e.source,
-              target: (e.target && e.target.id) || e.target,
-              label: e.label,
-              isStructural: !!e.isStructural
-            }));
-          graphInstance.graphData({ nodes: data.nodes, links: formattedLinks });
-          return;
+        if (statNodes) {
+          statNodes.innerHTML = isLow 
+            ? `${data.nodes.length} <span style="font-size: 0.65rem; color: #38bdf8; font-weight: normal;">/ ${totalVault} (Low ⚡)</span>`
+            : `${data.nodes.length} <span style="font-size: 0.65rem; color: #a78bfa; font-weight: normal;">(Full 🚀)</span>`;
         }
-
+        if (statEdges) statEdges.innerText = (data.stats && data.stats.totalEdges) || data.edges.length;
+        renderTaxonomyMenu(data);
 
         const colorMap = {
           contact: '#fbbf24',
@@ -2241,14 +1918,6 @@
             isStructural: !!e.isStructural
           }));
 
-        // 🎯 GEOMETRÍA Y MATERIAL DE HIT AREA COMPARTIDOS (0 asignaciones en runtime)
-        const SHARED_HIT_GEO = new THREE.SphereGeometry(1, 8, 6);
-        const SHARED_HIT_MAT = new THREE.MeshBasicMaterial({
-          transparent: true,
-          opacity: 0.0001,
-          depthWrite: false
-        });
-
         const elem = document.getElementById('3d-graph');
         graphInstance = ForceGraph3D()(elem)
           .graphData({ nodes: data.nodes, links: formattedLinks })
@@ -2296,10 +1965,6 @@
               const plasmaMesh = new THREE.Mesh(plasmaGeo, plasmaMat);
               group.add(plasmaMesh);
 
-              // 🌟 Luz estelar real del Sol que ilumina sus planetas orbitales
-              const starLight = new THREE.PointLight(nodeColor, 1.8, 320, 1.2);
-              group.add(starLight);
-
               // 3. Corona Radiante Focalizada (Halo cercano)
               const glowTex = getGlowTexture(nodeColor);
               const coronaMat = new THREE.SpriteMaterial({
@@ -2330,174 +1995,122 @@
               node.__labelSprite = rootSprite;
               group.add(rootSprite);
 
-              group.scale.set(nodeScaleMultiplier, nodeScaleMultiplier, nodeScaleMultiplier);
-              node.__threeObj = group;
-              return group;
-
             } else {
               // ==============================================================
-              // 🪐 SUBNODOS PLANETARIOS (Renderizados en 1 único InstancedMesh)
+              // 🪐 SUBNODOS PLANETARIOS (Delicados y nítidos)
               // ==============================================================
               const powerLevel = Math.min(10, degree + Math.round((node.size || 20) / 10));
               const baseSize = Math.max(0.7, Math.min(1.35, 0.65 + Math.log2(powerLevel + 1) * 0.18));
-              const orbitalScale = Math.max(1.1, Math.min(1.85, (0.75 + Math.log2(powerLevel + 1) * 0.16) * 1.25));
-              const cortexScale = Math.max(2.2, Math.min(3.6, (0.85 + Math.log2(powerLevel + 1) * 0.20) * 2.3));
-              const activeScale = (currentMode === 'spherical') ? cortexScale : orbitalScale;
 
-              node.__orbitalScale = orbitalScale;
-              node.__cortexScale = cortexScale;
-              node.__basePlanetScale = activeScale;
-              node.__baseSize = baseSize;
-              node.__labelSprite = null;
+              const sphereGeo = new THREE.SphereGeometry(baseSize, 24, 18);
+              const sphereMat = new THREE.MeshBasicMaterial({ color: nodeColor });
+              const coreMesh = new THREE.Mesh(sphereGeo, sphereMat);
+              group.add(coreMesh);
 
-              // 🎯 Hit Proxy ultraligero que comparte geometría y material para clicks y hover instantáneos
-              const hitMesh = new THREE.Mesh(SHARED_HIT_GEO, SHARED_HIT_MAT);
-              const hitRadius = Math.max(6.5, cortexScale * 1.8);
-              hitMesh.scale.set(hitRadius, hitRadius, hitRadius);
-              node.__threeObj = hitMesh;
-              return hitMesh;
+              // 🎯 HIT AREA GENEROSA INVISIBLE: Multiplica el área de click por 100 para que sea comodísimo clickar
+              const hitGeo = new THREE.SphereGeometry(Math.max(6.5, baseSize * 4.5), 12, 10);
+              const hitMat = new THREE.MeshBasicMaterial({
+                transparent: true,
+                opacity: 0.0001,
+                depthWrite: false
+              });
+              const hitMesh = new THREE.Mesh(hitGeo, hitMat);
+              group.add(hitMesh);
+
+              const glowTex = getGlowTexture(nodeColor);
+              const glowMat = new THREE.SpriteMaterial({
+                map: glowTex,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                opacity: 0.25 + Math.min(powerLevel, 5) * 0.02
+              , depthWrite: false });
+              const glowSprite = new THREE.Sprite(glowMat);
+              const glowScale = baseSize * 1.6;
+              glowSprite.scale.set(glowScale, glowScale, 1);
+              node.__glowSprite = glowSprite;
+              group.add(glowSprite);
+
+              const labelSprite = createLabelSprite(node.label, nodeColor);
+              labelSprite.position.set(0, baseSize + 2.8, 0);
+              node.__labelSprite = labelSprite;
+              group.add(labelSprite);
             }
+
+            group.scale.set(nodeScaleMultiplier, nodeScaleMultiplier, nodeScaleMultiplier);
+            node.__threeObj = group;
+            return group;
           })
-          // 🌌 SINAPSIS Y ÓRBITAS CELESTES: Órbitas visibles y curvas, Wikilinks invisibles en reposo y revelados al vuelo
+          // SPLINES CURVILÍNEOS 3D: Arcos espaciales continuos, suaves y majestuosos
           .linkCurvature(link => {
-            return link.isStructural ? 0.09 : 0.16; // Curvas orgánicas armoniosas (cero líneas rectas rígidas)
+            if (currentMode === 'galaxy') {
+              return link.isStructural ? 0.35 : 0.55;
+            }
+            return link.isStructural ? 0.28 : 0.48;
           })
-          .linkResolution(8)
+          .linkCurveRotation(link => {
+            const sId = (link.source && (link.source.id || link.source)) || '';
+            const tId = (link.target && (link.target.id || link.target)) || '';
+            let hash = 0;
+            for (let i = 0; i < sId.length; i++) hash = (hash * 31 + sId.charCodeAt(i)) & 0xffffffff;
+            for (let i = 0; i < tId.length; i++) hash = (hash * 31 + tId.charCodeAt(i)) & 0xffffffff;
+            return ((Math.abs(hash) % 1000) / 1000) * Math.PI * 2;
+          })
+          .linkResolution(6)
+          // Enlaces Duros (Troncales Padre) vs Enlaces de Relación (Wikilinks claramente visibles)
           .linkVisibility(link => {
             if (searchActive) {
               const sId = (link.source && link.source.id) || link.source;
               const tId = (link.target && link.target.id) || link.target;
               return matchingNodeIds.has(sId) && matchingNodeIds.has(tId);
             }
-            // 🪐 1. Líneas de las órbitas / estructurales: SIEMPRE VISIBLES
-            if (link.isStructural) {
-              return true;
-            }
-
-            // 🔗 2. Líneas de los wikilinks: INVISIBLES en reposo y SOLO se muestran al pasar el ratón (hover) o enfocar
-            const activeId = hoveredNodeId || focusedNodeId;
-            if (!activeId) return false;
-            const sId = (link.source && (link.source.id || link.source)) || '';
-            const tId = (link.target && (link.target.id || link.target)) || '';
-            return (sId === activeId || tId === activeId);
+            return true;
           })
           .linkColor(link => {
-            const sId = (link.source && (link.source.id || link.source)) || '';
-            const tId = (link.target && (link.target.id || link.target)) || '';
-            const activeId = hoveredNodeId || focusedNodeId;
-
             if (searchActive) return '#38bdf8';
-
-            // 🌟 ILUMINACIÓN DINÁMICA: Cuando el ratón está encima, la línea conectada se ilumina con el color activo
-            if (activeId && (sId === activeId || tId === activeId)) {
-              const s = typeof link.source === 'object' ? link.source : null;
-              const t = typeof link.target === 'object' ? link.target : null;
-              const activeNode = (s && s.id === activeId) ? s : ((t && t.id === activeId) ? t : null);
-              return activeNode ? (colorMap[activeNode.group] || activeNode.color || '#38bdf8') : '#38bdf8';
+            const alpha = link.isStructural ? Math.min(0.65, 0.38 * linkBrightness) : Math.min(0.70, 0.45 * linkBrightness);
+            return link.isStructural ? ('rgba(255, 255, 255, ' + alpha.toFixed(3) + ')') : ('rgba(56, 189, 248, ' + alpha.toFixed(3) + ')');
+          })
+          .linkWidth(link => link.isStructural ? 1.2 : 0.85)
+          .linkDirectionalParticles(link => {
+            if (orbitalSpeedMultiplier === 0) return 0;
+            if (searchActive) {
+              const sId = (link.source && link.source.id) || link.source;
+              const tId = (link.target && link.target.id) || link.target;
+              if (!matchingNodeIds.has(sId) || !matchingNodeIds.has(tId)) return 0;
             }
-
-            // 🪐 LÍNEAS DE ÓRBITA EN REPOSO: Visibles con presencia nítida pero elegante
             if (link.isStructural) {
-              const alpha = Math.min(0.38, 0.22 * linkBrightness);
-              return 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
-            } else {
-              // Wikilinks activos revelados
-              const alpha = Math.min(0.75, 0.55 * linkBrightness);
-              return 'rgba(56, 189, 248, ' + alpha.toFixed(3) + ')';
+              // Densidad de partículas: High = 1 de cada 3, Low = 1 de cada 10
+              const divisor = particleDensityHigh ? 3 : 10;
+              if (graphData.nodes.length > 30) {
+                 const tIdStr = String((link.target && link.target.id) || link.target);
+                 let hash = 0;
+                 for (let i = 0; i < tIdStr.length; i++) hash = (hash + tIdStr.charCodeAt(i)) % divisor;
+                 return (hash === 0) ? 2 : 0;
+              }
+              return 2;
             }
+            if (focusedNodeId && (link.source.id === focusedNodeId || link.target.id === focusedNodeId)) return 1;
+            return 0;
           })
-          .linkWidth(link => {
-            const sId = (link.source && (link.source.id || link.source)) || '';
-            const tId = (link.target && (link.target.id || link.target)) || '';
-            const activeId = hoveredNodeId || focusedNodeId;
-            // Destello ensanchado e intenso al pasar el ratón
-            if (activeId && (sId === activeId || tId === activeId)) {
-              return 1.45;
-            }
-            // Líneas de órbita con presencia equilibrada
-            return link.isStructural ? 0.95 : 0.8;
-          })
-          .linkDirectionalParticleResolution(16) // Esferas fotónicas ultra-suaves de alta resolución
-          .linkDirectionalParticles(computeLinkParticles)
-          .linkDirectionalParticleSpeed(link => {
-            return 0.014 * orbitalSpeedMultiplier;
-          })
-          .linkDirectionalParticleWidth(link => {
-            return 2.8;
-          })
-          .linkDirectionalParticleColor(link => {
-            const activeId = hoveredNodeId || focusedNodeId;
-            const s = typeof link.source === 'object' ? link.source : null;
-            const t = typeof link.target === 'object' ? link.target : null;
-            const activeNode = (s && s.id === activeId) ? s : ((t && t.id === activeId) ? t : s || t);
-            if (activeNode) {
-              return colorMap[activeNode.group] || activeNode.color || '#38bdf8';
-            }
-            return '#38bdf8';
-          })
-          .onNodeClick(node => {
-            focusNode(node);
-            if (graphInstance) {
-              graphInstance.linkVisibility(graphInstance.linkVisibility());
-              graphInstance.linkDirectionalParticles(graphInstance.linkDirectionalParticles());
-              graphInstance.linkColor(graphInstance.linkColor());
-              graphInstance.linkWidth(graphInstance.linkWidth());
-            }
-          })
+          .linkDirectionalParticleSpeed(link => (link.isStructural ? 0.0025 : 0.005) * orbitalSpeedMultiplier)
+          .linkDirectionalParticleWidth(link => link.isStructural ? 2.0 : 1.3)
+          .linkDirectionalParticleColor(link => link.isStructural ? '#ffffff' : '#38bdf8')
+          .onNodeClick(node => focusNode(node))
           .onNodeHover((node, prevNode) => {
-            if (window.__isCameraDragging) return;
             const container = document.getElementById('3d-graph');
             if (container) {
               container.style.cursor = node ? 'pointer' : 'grab';
             }
 
-            const newHoveredId = node ? node.id : null;
-            if (newHoveredId !== hoveredNodeId) {
-              // Restaurar escala del planeta previo
-              if (prevNode && prevNode.__planetSprite && prevNode.__basePlanetScale) {
-                prevNode.__planetSprite.scale.set(prevNode.__basePlanetScale, prevNode.__basePlanetScale, 1);
-              }
-              // Aumentar suavemente el planeta seleccionado
-              if (node && node.__planetSprite && node.__basePlanetScale) {
-                node.__planetSprite.scale.set(node.__basePlanetScale * 1.35, node.__basePlanetScale * 1.35, 1);
-              }
-              hoveredNodeId = newHoveredId;
-              // Actualizar visibilidad de sinapsis, partículas y colores en hover
-              if (graphInstance) {
-                graphInstance.linkVisibility(graphInstance.linkVisibility());
-                graphInstance.linkDirectionalParticles(graphInstance.linkDirectionalParticles());
-                graphInstance.linkColor(graphInstance.linkColor());
-                graphInstance.linkWidth(graphInstance.linkWidth());
-              }
-            }
-
-            if (node) {
-              // Crear etiqueta bajo demanda si no existe aún
-              if (!node.__labelSprite && node.__threeObj) {
-                const nodeColor = colorMap[node.group] || node.color || '#38bdf8';
-                const baseSize = node.__baseSize || 1.0;
-                const labelSprite = createLabelSprite(node.label, nodeColor);
-                labelSprite.position.set(0, baseSize + 3.0, 0);
-                node.__labelSprite = labelSprite;
-                node.__threeObj.add(labelSprite);
-              }
-              if (node.__labelSprite) {
-                node.__labelSprite.visible = true;
-                node.__labelSprite.material.opacity = 1.0;
-                node.__labelSprite.scale.set(22, 4.3, 1);
-              }
+            // Destacar nodo sobrevolado y mostrar su nombre inmediatamente
+            if (node && node.__labelSprite) {
+              node.__labelSprite.visible = true;
+              node.__labelSprite.material.opacity = 1.0;
+              node.__labelSprite.scale.set(22, 4.3, 1);
               if (node.__glowSprite) node.__glowSprite.scale.set(5.5, 5.5, 1);
             }
-
             if (prevNode && prevNode !== node && prevNode.__labelSprite) {
-              // Ocultar la etiqueta al retirar el ratón (a menos que sea Sol o esté enfocado/buscado)
-              if (!prevNode.isRoot && prevNode.id !== focusedNodeId && !prevNode.__searchMatch) {
-                prevNode.__labelSprite.visible = false;
-              }
-              if (prevNode.__glowSprite) {
-                const baseSize = prevNode.__baseSize || 1.0;
-                prevNode.__glowSprite.scale.set(baseSize * 1.6, baseSize * 1.6, 1);
-              }
+              prevNode.__labelSprite.scale.set(18, 3.5, 1);
             }
           })
           .onNodeDrag((node, translate) => {
@@ -2671,11 +2284,12 @@
                 if (!star) continue;
 
                 if (!n.solarOrbit) {
+                  // Generar órbita por defecto si no existía
                   const r = SOLAR_ORBIT_RADII[(i % SOLAR_ORBIT_RADII.length)] || 40;
                   n.solarOrbit = {
                     radius: r,
-                    tilt: Math.sin(i * 1.618) * 0.45,
-                    nodeAngle: (i * 2.4) % (Math.PI * 2),
+                    rx: 0.1,
+                    rz: 0.1,
                     currentAngle: (i * 1.2),
                     orbitSpeed: 0.008 / Math.sqrt(r / 26)
                   };
@@ -2683,11 +2297,23 @@
 
                 // Avance orbital armónico continuo y constante
                 n.solarOrbit.currentAngle += (n.solarOrbit.orbitSpeed || 0.006) * orbitalSpeedMultiplier;
-                const pos = calculateOrbitLocalPosition(n.solarOrbit, star);
+                const ang = n.solarOrbit.currentAngle;
+                const r = n.solarOrbit.radius;
 
-                n.x = pos.x;
-                n.y = pos.y;
-                n.z = pos.z;
+                const lx0 = Math.cos(ang) * r;
+                const lz0 = Math.sin(ang) * r;
+                const rx = n.solarOrbit.rx || 0;
+                const rz = n.solarOrbit.rz || 0;
+                const y1 = -lz0 * Math.sin(rx);
+                const z1 = lz0 * Math.cos(rx);
+                const lx = lx0 * Math.cos(rz) - y1 * Math.sin(rz);
+                const ly = lx0 * Math.sin(rz) + y1 * Math.cos(rz);
+                const lz = z1;
+
+                // Posición matemática exacta sobre el anillo de su Sol (inmune a interferencias de fuerzas D3)
+                n.x = star.x + lx;
+                n.y = star.y + ly;
+                n.z = star.z + lz;
                 n.vx = 0;
                 n.vy = 0;
                 n.vz = 0;
@@ -2744,153 +2370,85 @@
           graphInstance.d3Force('link').distance(l => l.isStructural ? 70 : 120).strength(isGalaxyInitial ? 0 : 0.04);
         }
 
-        // 🌌 NÚCLEO GALÁCTICO CENTRAL (Singularidad Luminous Core)
+        // Center Hologram
         const scene = graphInstance.scene();
+        const coreCanvas = document.createElement('canvas');
+        coreCanvas.width = 512;
+        coreCanvas.height = 256;
+        const coreCtx = coreCanvas.getContext('2d');
+        coreCtx.font = 'Bold 44px -apple-system, sans-serif';
+        coreCtx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+        coreCtx.textAlign = 'center';
+        coreCtx.textBaseline = 'middle';
+        coreCtx.fillText('Knowledge Vault', 256, 95);
+        coreCtx.font = '20px -apple-system, sans-serif';
+        coreCtx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+        coreCtx.fillText(data.stats.totalNodes + ' Nodes • ' + data.edges.length + ' Links', 256, 145);
 
-        // 💡 ILUMINACIÓN AMBIENTAL SUAVE
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
-        scene.add(ambientLight);
+        const coreTexture = new THREE.CanvasTexture(coreCanvas);
+        const coreSpriteMat = new THREE.SpriteMaterial({ map: coreTexture, transparent: true, opacity: 0.7 , depthWrite: false });
+        const centerSprite = new THREE.Sprite(coreSpriteMat);
+        centerSprite.scale.set(100, 50, 1);
+        scene.add(centerSprite);
 
-        // 🪐 INSTANCED PLANET MESH (De 6.000 draw calls a 1 sola llamada en GPU)
-        const cachedSubNodes = (data.nodes || []).filter(n => !n.isRoot);
-        window.__cachedSubNodes = cachedSubNodes;
-
-        if (window.__planetInstancedMesh) {
-          scene.remove(window.__planetInstancedMesh);
-          if (window.__planetInstancedMesh.geometry) window.__planetInstancedMesh.geometry.dispose();
-          if (window.__planetInstancedMesh.material) window.__planetInstancedMesh.material.dispose();
+        // Starfield particles
+        const starsGeo = new THREE.BufferGeometry();
+        const starCount = 800;
+        const starPositions = new Float32Array(starCount * 3);
+        for(let i=0; i<starCount*3; i++) {
+          starPositions[i] = (Math.random() - 0.5) * 2600;
         }
+        starsGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        const starsMat = new THREE.PointsMaterial({ color: 0x475569, size: 1.2, transparent: true, opacity: 0.35 });
+        scene.add(new THREE.Points(starsGeo, starsMat));
 
-        const planetInstancedGeo = new THREE.SphereGeometry(1, 14, 10);
-        const planetInstancedMat = new THREE.MeshLambertMaterial({
-          transparent: true,
-          opacity: 0.96,
-          depthWrite: false
-        });
-        const instancedPlanets = new THREE.InstancedMesh(planetInstancedGeo, planetInstancedMat, Math.max(cachedSubNodes.length, 10));
-        instancedPlanets.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-
-        for (let i = 0; i < cachedSubNodes.length; i++) {
-          const node = cachedSubNodes[i];
-          node.__instanceIndex = i;
-          const colHex = colorMap[node.group] || node.color || '#38bdf8';
-          instancedPlanets.setColorAt(i, new THREE.Color(colHex));
-        }
-        if (instancedPlanets.instanceColor) instancedPlanets.instanceColor.needsUpdate = true;
-        scene.add(instancedPlanets);
-        window.__planetInstancedMesh = instancedPlanets;
-        window.__instancedDummy = new THREE.Object3D();
-
-        const coreGroup = new THREE.Group();
-        window.__galaxyCoreGroup = coreGroup;
-
-        // 1. Núcleo incandescente de horizonte de sucesos
-        const coreGeo = new THREE.SphereGeometry(3.2, 32, 24);
-        const coreMat = new THREE.MeshBasicMaterial({
-          color: 0xffffff,
-          transparent: true,
-          opacity: 0.95
-        });
-        const coreSphere = new THREE.Mesh(coreGeo, coreMat);
-        coreGroup.add(coreSphere);
-
-        // 2. Halo de radiación celeste (Glow Sprite radial suave)
-        const glowCanvas = document.createElement('canvas');
-        glowCanvas.width = 256;
-        glowCanvas.height = 256;
-        const gCtx = glowCanvas.getContext('2d');
-        const radGrad = gCtx.createRadialGradient(128, 128, 0, 128, 128, 128);
-        radGrad.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
-        radGrad.addColorStop(0.2, 'rgba(56, 189, 248, 0.6)');
-        radGrad.addColorStop(0.5, 'rgba(14, 165, 233, 0.2)');
-        radGrad.addColorStop(1, 'rgba(2, 6, 23, 0)');
-        gCtx.fillStyle = radGrad;
-        gCtx.fillRect(0, 0, 256, 256);
-
-        const glowTexture = new THREE.CanvasTexture(glowCanvas);
-        const glowSpriteMat = new THREE.SpriteMaterial({
-          map: glowTexture,
-          transparent: true,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
-        });
-        const glowSprite = new THREE.Sprite(glowSpriteMat);
-        glowSprite.scale.set(65, 65, 1);
-        coreGroup.add(glowSprite);
-
-        // 3. Disco de acreción de fotones sutil
-        const discPts = [];
-        for (let a = 0; a <= 64; a++) {
-          const angle = (a / 64) * Math.PI * 2;
-          discPts.push(new THREE.Vector3(Math.cos(angle) * 18, 0, Math.sin(angle) * 18));
-        }
-        const discGeo = new THREE.BufferGeometry().setFromPoints(discPts);
-        const discMat = new THREE.LineBasicMaterial({
-          color: 0x38bdf8,
-          transparent: true,
-          opacity: 0.35,
-          blending: THREE.AdditiveBlending
-        });
-        const accretionRing = new THREE.LineLoop(discGeo, discMat);
-        accretionRing.rotation.x = 0.45;
-        coreGroup.add(accretionRing);
-        scene.add(coreGroup);
-
-        // ✨ CAMPO ESTELAR MULTI-CAPA CINEMÁTICO (Deep Space Atmosphere)
-        const starLayersGroup = new THREE.Group();
-
-        // Capa 1: Estrellas lejanas de alta densidad (2.000 estrellas tenues)
-        const bgStarsGeo = new THREE.BufferGeometry();
-        const bgCount = 2000;
-        const bgPos = new Float32Array(bgCount * 3);
-        for (let i = 0; i < bgCount * 3; i += 3) {
-          bgPos[i] = (Math.random() - 0.5) * 3200;
-          bgPos[i + 1] = (Math.random() - 0.5) * 3200;
-          bgPos[i + 2] = (Math.random() - 0.5) * 3200;
-        }
-        bgStarsGeo.setAttribute('position', new THREE.BufferAttribute(bgPos, 3));
-        const bgStarsMat = new THREE.PointsMaterial({
-          color: 0x94a3b8,
-          size: 1.1,
-          transparent: true,
-          opacity: 0.45
-        });
-        starLayersGroup.add(new THREE.Points(bgStarsGeo, bgStarsMat));
-
-        // Capa 2: Estrellas brillantes de primera magnitud (350 estrellas con tono cian y oro)
-        const brightGeo = new THREE.BufferGeometry();
-        const brightCount = 350;
-        const brightPos = new Float32Array(brightCount * 3);
-        const brightColors = new Float32Array(brightCount * 3);
-        for (let i = 0; i < brightCount; i++) {
-          const idx = i * 3;
-          brightPos[idx] = (Math.random() - 0.5) * 2400;
-          brightPos[idx + 1] = (Math.random() - 0.5) * 2400;
-          brightPos[idx + 2] = (Math.random() - 0.5) * 2400;
-
-          const isGold = Math.random() > 0.65;
-          brightColors[idx] = isGold ? 1.0 : 0.65;
-          brightColors[idx + 1] = isGold ? 0.88 : 0.85;
-          brightColors[idx + 2] = isGold ? 0.65 : 1.0;
-        }
-        brightGeo.setAttribute('position', new THREE.BufferAttribute(brightPos, 3));
-        brightGeo.setAttribute('color', new THREE.BufferAttribute(brightColors, 3));
-        const brightMat = new THREE.PointsMaterial({
-          vertexColors: true,
-          size: 2.2,
-          transparent: true,
-          opacity: 0.75,
-          blending: THREE.AdditiveBlending
-        });
-        starLayersGroup.add(new THREE.Points(brightGeo, brightMat));
-        scene.add(starLayersGroup);
-
-        // Sin jaula de alambre: Grupo limpio sin maraña de LineLoops
+                // Anillos orbitales de alambre 3D (Armillary Wireframe Spheres per Solar System)
         const galaxyOrbitsMasterGroup = new THREE.Group();
         window.__galaxyOrbitsMasterGroup = galaxyOrbitsMasterGroup;
         const clusterOrbitGroups = {};
         window.__clusterOrbitGroups = clusterOrbitGroups;
+
+        const roots = data.nodes.filter(n => n.isRoot);
+        const rootCount = Math.max(roots.length, 1);
+
+        roots.forEach(rn => {
+          const grpHolder = new THREE.Group();
+          let hexColor = 0x38bdf8;
+          if (rn.color) {
+            try { hexColor = parseInt(rn.color.replace('#', '0x'), 16); } catch(e){}
+          }
+
+          const radii = (window.__systemRingRadii && (window.__systemRingRadii[rn.group] || window.__systemRingRadii[rn.id])) || SOLAR_ORBIT_RADII;
+
+          radii.forEach((r, idx) => {
+            const pts = [];
+            const segments = 64;
+            for (let s = 0; s <= segments; s++) {
+              const angle = (s / segments) * Math.PI * 2;
+              pts.push(new THREE.Vector3(Math.cos(angle) * r, 0, Math.sin(angle) * r));
+            }
+            const ringGeo = new THREE.BufferGeometry().setFromPoints(pts);
+            const ringMat = new THREE.LineBasicMaterial({
+              color: hexColor,
+              transparent: true,
+              opacity: 0.22,
+              blending: THREE.AdditiveBlending
+            });
+            const ringLine = new THREE.LineLoop(ringGeo, ringMat);
+            ringLine.rotation.x = Math.sin(idx * 1.15) * 0.72;
+            ringLine.rotation.z = Math.cos(idx * 1.35) * 0.65;
+            grpHolder.add(ringLine);
+          });
+
+          clusterOrbitGroups[rn.group] = grpHolder;
+          clusterOrbitGroups[rn.id] = grpHolder;
+          galaxyOrbitsMasterGroup.add(grpHolder);
+        });
+        galaxyOrbitsMasterGroup.visible = (currentMode === 'galaxy');
         scene.add(galaxyOrbitsMasterGroup);
+
+        // Nube estelar cósmica para Modo Low alrededor del núcleo central
+        updateCentralNebulaCloud(scene, currentCloudDensity, currentDataMode === 'low');
 
         const renderer = graphInstance.renderer();
         if (renderer) {
@@ -2933,7 +2491,6 @@
     const targetLookAt = new THREE.Vector3(0, 0, 0);
     const currentLookAt = new THREE.Vector3(0, 0, 0);
     let focusedNodeId = null;
-    let hoveredNodeId = null;
 
     function applyCameraPosition() {
       if (!graphInstance) return;
@@ -2961,28 +2518,19 @@
     let lodFrameCounter = 0;
 
     // Proximity LOD: Labels fade in when zooming in / approaching any node (root or subnode)
-    // 🚀 ULTRA-OPTIMIZADO: Evalúa solo los 8 Soles + nodo activo en lugar de iterar 3.000 nodos (reducción del 99.7% de CPU)
+    // Optimizado: Distancia al cuadrado (evita Math.sqrt innecesarios) y throttled a cada 2 frames
     function updateLabelLOD() {
-      if (!graphInstance || window.__isCameraDragging) return;
+      if (!graphInstance) return;
       lodFrameCounter++;
       if (lodFrameCounter % 2 !== 0 && !searchActive) return;
 
       const cam = graphInstance.camera();
       if (!cam) return;
       const camPos = cam.position;
+      const nodes = window.__cachedAllNodes || ((graphInstance && graphInstance.graphData && graphInstance.graphData().nodes) || (graphData && graphData.nodes) || []);
 
-      let candidates = cachedRootNodes;
-      if (searchActive && matchingNodeIds.size > 0) {
-        candidates = window.__cachedAllNodes || [];
-      } else if (focusedNodeId || hoveredNodeId) {
-        const activeNode = (window.__cachedAllNodes || []).find(n => n.id === (focusedNodeId || hoveredNodeId));
-        if (activeNode && !activeNode.isRoot && activeNode.__labelSprite) {
-          candidates = cachedRootNodes.concat([activeNode]);
-        }
-      }
-
-      for (let i = 0; i < candidates.length; i++) {
-        const n = candidates[i];
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
         const sprite = n.__labelSprite;
         if (!sprite) continue;
 
@@ -3007,6 +2555,7 @@
             }
             continue;
           } else {
+             // Keep it visible but slightly dimmed as set in onSearch
              if (!sprite.visible) sprite.visible = true;
              continue;
           }
@@ -3051,31 +2600,6 @@
         applyCameraPosition();
         updateLabelLOD();
 
-        // 🪐 Actualización ultra-fluida de InstancedMesh (1 Draw Call para 3.000 planetas)
-        if (window.__planetInstancedMesh && window.__cachedSubNodes && window.__cachedSubNodes.length > 0) {
-          const im = window.__planetInstancedMesh;
-          const subNodes = window.__cachedSubNodes;
-          const dummy = window.__instancedDummy || (window.__instancedDummy = new THREE.Object3D());
-          const isCortex = (currentMode === 'spherical');
-          const scaleMult = (typeof nodeScaleMultiplier !== 'undefined') ? nodeScaleMultiplier : 1.0;
-
-          for (let i = 0; i < subNodes.length; i++) {
-            const node = subNodes[i];
-            if (searchActive && !matchingNodeIds.has(node.id)) {
-              dummy.scale.set(0.0001, 0.0001, 0.0001);
-            } else {
-              const baseScale = isCortex ? (node.__cortexScale || 2.4) : (node.__orbitalScale || 1.35);
-              const isHovered = (node.id === hoveredNodeId);
-              const s = (isHovered ? baseScale * 1.4 : baseScale) * scaleMult;
-              dummy.scale.set(s, s, s);
-            }
-            dummy.position.set(node.x || 0, node.y || 0, node.z || 0);
-            dummy.updateMatrix();
-            im.setMatrixAt(i, dummy.matrix);
-          }
-          im.instanceMatrix.needsUpdate = true;
-        }
-
         // Actualizar posición de los anillos orbitales siguiendo a sus Soles (cero asignación de memoria en tick)
         if (window.__galaxyOrbitsMasterGroup) {
           window.__galaxyOrbitsMasterGroup.visible = (currentMode === 'galaxy');
@@ -3088,6 +2612,13 @@
               }
             }
           }
+        }
+
+        // Rotación estelar fluida de la nube nebulosa central
+        if (window.__centralNebulaCloud) {
+          const mult = (typeof orbitalSpeedMultiplier !== 'undefined') ? orbitalSpeedMultiplier : 1.0;
+          window.__centralNebulaCloud.rotation.y += 0.0007 * mult;
+          window.__centralNebulaCloud.rotation.x += 0.0003 * mult;
         }
       }
       requestAnimationFrame(tick);
@@ -3126,7 +2657,6 @@
       function startDrag(clientX, clientY) {
         if (isNodeBeingDragged) return;
         isDragging = true;
-        window.__isCameraDragging = true;
         prevX = clientX;
         prevY = clientY;
         velX = 0;
@@ -3159,7 +2689,6 @@
       function endDrag() {
         if (!isDragging) return;
         isDragging = false;
-        setTimeout(() => { window.__isCameraDragging = false; }, 40);
         if (graphContainer) graphContainer.classList.remove('grabbing');
 
         // Suave inercia física de despedida
@@ -3233,18 +2762,26 @@
       if (label) label.textContent = particleDensityHigh ? 'Particles: High' : 'Particles: Low';
       // Force re-render of particles
       if (graphInstance) {
-        graphInstance.linkDirectionalParticles(computeLinkParticles);
+        const divisor = particleDensityHigh ? 3 : 10;
+        graphInstance.linkDirectionalParticles(link => {
+          if (orbitalSpeedMultiplier === 0) return 0;
+          if (link.isStructural) {
+            if (graphData.nodes.length > 30) {
+              const tIdStr = String((link.target && link.target.id) || link.target);
+              let hash = 0;
+              for (let i = 0; i < tIdStr.length; i++) hash = (hash + tIdStr.charCodeAt(i)) % divisor;
+              return (hash === 0) ? 2 : 0;
+            }
+            return 2;
+          }
+          if (focusedNodeId && (link.source.id === focusedNodeId || link.target.id === focusedNodeId)) return 1;
+          return 0;
+        });
       }
     }
 
     function resetCamera() {
       focusedNodeId = null;
-      if (graphInstance) {
-        graphInstance.linkVisibility(graphInstance.linkVisibility());
-        graphInstance.linkDirectionalParticles(computeLinkParticles);
-        graphInstance.linkColor(graphInstance.linkColor());
-        graphInstance.linkWidth(graphInstance.linkWidth());
-      }
       targetLookAt.set(0, 0, 0);
       targetRadius = 660;
       targetPhi = Math.PI * 0.5;
@@ -3422,18 +2959,24 @@
           const alpha = link.isStructural ? Math.min(0.65, 0.38 * linkBrightness) : Math.min(0.70, 0.45 * linkBrightness);
           return link.isStructural ? ('rgba(255, 255, 255, ' + alpha.toFixed(3) + ')') : ('rgba(56, 189, 248, ' + alpha.toFixed(3) + ')');
         });
-        graphInstance.linkDirectionalParticles(computeLinkParticles);
-
-        // 🪐 Restaurar colores en InstancedMesh tras limpiar búsqueda
-        if (window.__planetInstancedMesh && window.__cachedSubNodes) {
-          const im = window.__planetInstancedMesh;
-          const subNodes = window.__cachedSubNodes;
-          for (let i = 0; i < subNodes.length; i++) {
-            const n = subNodes[i];
-            im.setColorAt(i, new THREE.Color(colorMap[n.group] || n.color || '#38bdf8'));
+        graphInstance.linkDirectionalParticles(link => {
+          if (orbitalSpeedMultiplier === 0) return 0;
+          if (searchActive) {
+            const sId = (link.source && link.source.id) || link.source;
+            const tId = (link.target && link.target.id) || link.target;
+            if (!matchingNodeIds.has(sId) || !matchingNodeIds.has(tId)) return 0;
           }
-          if (im.instanceColor) im.instanceColor.needsUpdate = true;
-        }
+          if (link.isStructural) {
+            if (graphData.nodes.length > 30) {
+               const tIdStr = String((link.target && link.target.id) || link.target);
+               let hash = 0;
+               for (let i = 0; i < tIdStr.length; i++) hash = (hash + tIdStr.charCodeAt(i)) % 10;
+               if (hash !== 0) return 0;
+            }
+            return 2;
+          }
+          return 0;
+        });
       }
     }
 
@@ -3494,23 +3037,6 @@
 
       console.log('Search for:', q);
       console.log('matchingNodeIds contains:', Array.from(matchingNodeIds));
-
-      // 🪐 Actualizar colores y visibilidad en InstancedMesh durante búsqueda
-      if (window.__planetInstancedMesh && window.__cachedSubNodes) {
-        const im = window.__planetInstancedMesh;
-        const subNodes = window.__cachedSubNodes;
-        for (let i = 0; i < subNodes.length; i++) {
-          const n = subNodes[i];
-          if (n.__searchMatch) {
-            im.setColorAt(i, new THREE.Color('#ffffff'));
-          } else if (n.__searchConnected) {
-            im.setColorAt(i, new THREE.Color(colorMap[n.group] || n.color || '#38bdf8'));
-          } else {
-            im.setColorAt(i, new THREE.Color('#1e293b'));
-          }
-        }
-        if (im.instanceColor) im.instanceColor.needsUpdate = true;
-      }
       
       // 3. OCULTAR TODOS LOS NODOS Y SUBNODOS SIN RELACIÓN
       nodes.forEach(n => {
@@ -3580,7 +3106,24 @@
           const alpha = link.isStructural ? Math.min(0.65, 0.38 * linkBrightness) : Math.min(0.70, 0.45 * linkBrightness);
           return link.isStructural ? ('rgba(255, 255, 255, ' + alpha.toFixed(3) + ')') : ('rgba(56, 189, 248, ' + alpha.toFixed(3) + ')');
         });
-        graphInstance.linkDirectionalParticles(computeLinkParticles);
+        graphInstance.linkDirectionalParticles(link => {
+          if (orbitalSpeedMultiplier === 0) return 0;
+          if (searchActive) {
+            const sId = (link.source && link.source.id) || link.source;
+            const tId = (link.target && link.target.id) || link.target;
+            if (!matchingNodeIds.has(sId) || !matchingNodeIds.has(tId)) return 0;
+          }
+          if (link.isStructural) {
+            if (graphData.nodes.length > 30) {
+               const tIdStr = String((link.target && link.target.id) || link.target);
+               let hash = 0;
+               for (let i = 0; i < tIdStr.length; i++) hash = (hash + tIdStr.charCodeAt(i)) % 10;
+               if (hash !== 0) return 0;
+            }
+            return 2;
+          }
+          return 0;
+        });
       }
     }
 
